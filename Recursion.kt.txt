@@ -1,0 +1,81 @@
+fun factorialIterative(number: Int): Int{
+    if (number < 0){
+        println("Factorielle non définie pour les nombres négatifs: $number")
+        return 0
+    }
+    
+    var n = 1
+    for (i in 1..number) {
+        n = n * i
+    }
+    return n
+}
+
+fun factorialRecursive(number: Int): Int{
+    if (number < 0){
+        println("Factorielle non définie pour les nombres négatifs: $number")
+        return 0
+    }
+    
+    if(number <= 1){
+        return 1
+    }
+    
+    return factorialRecursive(number -1) * number
+}
+
+fun factorialTrace(number: Int): Int{
+    println("Appel de factorialTrace($number)")
+    
+    if (number < 0){
+        println("Factorielle non définie pour les nombres négatifs: $number")
+        return 0
+    }
+    
+    if(number <= 1){
+        println("Base case atteint pour $number, retour 1")
+        return 1
+    }
+    
+    val result = factorialTrace(number -1) * number
+    println("Reteur de factorialTrace($number) = $result")
+    return result
+}
+
+fun sumTo(n: Int): Int{
+    if (n <= 1){
+        return n
+    }
+    
+    return sumTo(n-1) + n
+}
+
+fun power(base: Int, exponent: Int): Int{
+    if (exponent == 0){
+        return 1
+    }
+    
+    return power(base, exponent - 1) * base
+}
+
+fun main() {
+	println("Lab récursion - Factorielle")
+    
+    println("=== Version itérative ===")
+    println("factorialIterative(4) = "+factorialIterative(4))
+    
+    
+    println("=== Version récursive ===")
+    println("factorialIterative(4) = "+factorialRecursive(1))
+    println("factorialIterative(5) = "+factorialRecursive(5))
+    
+    println("=== Trace récursive ===")
+	val res = factorialTrace(4)
+    println("Resultat: $res")
+    
+    println("=== somme récursive ===")
+    println("somme de 1 jusqu'à 4 = "+sumTo(4))
+    
+    println("=== puissance récursive ===")
+    println("4 à la puissance 2 = " + power(4,3))
+}
